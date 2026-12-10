@@ -19,6 +19,9 @@ def validate(entry: str) -> None:
     assert 1 <= len(entry) <= 200, len(entry)
     assert entry.strip(), "entry is only whitespace"
     assert "\n" not in entry and "\r" not in entry, "entry is not one line"
+    # Exactly one sentence: a single terminal period, no other terminators.
+    assert entry.endswith("."), "entry must end with a period"
+    assert sum(entry.count(c) for c in ".!?") == 1, "not exactly one sentence"
     entry.encode("utf-8")
 
 
